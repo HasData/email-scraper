@@ -1,5 +1,9 @@
 # Email Scraper Examples (Python & Node.js)
 
+To collect emails without writing code, use the [Email Scraper](https://hasdata.com/scrapers/email-scraper?utm_source=github&utm_medium=syndication&utm_campaign=email-scraper) from HasData.
+
+[Get an API key](https://app.hasdata.com/sign-up?utm_source=github&utm_medium=syndication&utm_campaign=email-scraper) | [API documentation](https://docs.hasdata.com/apis/web-scraping-api/quickstart?utm_source=github&utm_medium=syndication&utm_campaign=email-scraper)
+
 ![Python 3.10 or newer badge](https://img.shields.io/badge/python-3.10+-blue) ![Node.js 18 or newer badge](https://img.shields.io/badge/node.js-18+-green)
 
 [![HasData, the web scraping API the API examples call](banner.png)](https://hasdata.com/?utm_source=github&utm_medium=syndication&utm_campaign=email-scraping&utm_content=email-scraper-readme)
