@@ -6,6 +6,10 @@
 
 This repository contains practical scripts to extract email addresses from web pages using Python and Node.js. It includes examples for both regex-based and API-based extraction, covering single sites, multiple URLs, and AI-enhanced scraping.
 
+The Python and Node.js examples for a single URL set `extractEmails` in the [HasData Web Scraping API](https://hasdata.com/apis/web-scraping-api?utm_source=github&utm_medium=syndication&utm_campaign=email-scraping&utm_content=email-scraper-readme-link) to collect the email addresses from that page.
+
+[Get an API key](https://app.hasdata.com/sign-up?utm_source=github&utm_medium=syndication&utm_campaign=email-scraping&utm_content=email-scraper-readme-link) · [API documentation](https://docs.hasdata.com/apis/web-scraping-api/api-params?utm_source=github&utm_medium=syndication&utm_campaign=email-scraping&utm_content=email-scraper-readme-link)
+
 ## Table of Contents
 
 1. [Requirements](#requirements)
