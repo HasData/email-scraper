@@ -1,6 +1,6 @@
 const axios = require('axios');
 const fs = require('fs');
-const { Parser } = require('json2csv');
+const createCsvWriter = require('csv-writer').createObjectCsvWriter;
 
 const apiKey = 'YOUR-API-KEY';
 const keywords = ['restaurant in New York', 'coffee shop in Los Angeles'];
@@ -79,9 +79,14 @@ async function saveResults(results) {
         }
     }
 
-    const parser = new Parser({ fields: ['url', 'email'] });
-    const csv = parser.parse(csvData);
-    fs.writeFileSync('results.csv', csv, 'utf-8');
+    const csvWriter = createCsvWriter({
+        path: 'results.csv',
+        header: [
+            { id: 'url', title: 'url' },
+            { id: 'email', title: 'email' }
+        ]
+    });
+    await csvWriter.writeRecords(csvData);
 }
 
 async function main() {

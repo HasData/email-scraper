@@ -13,7 +13,7 @@ import sys
 import dns.resolver
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-S = pathlib.Path(__file__).resolve().parent.parent / "results"
+S = pathlib.Path(__file__).resolve().parent / "results"
 
 pages = json.loads((S / "regex_study.json").read_text(encoding="utf-8"))
 addresses = sorted({m for p in pages for m in p["samples"].get("valid-looking", [])})

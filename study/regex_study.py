@@ -22,11 +22,11 @@ import time
 
 import requests
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[3] / "python-parse-json" / "verify" / "scripts"))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from sites import SITES
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-S = pathlib.Path(__file__).resolve().parent.parent / "results"
+S = pathlib.Path(__file__).resolve().parent / "results"
 S.mkdir(parents=True, exist_ok=True)
 
 HEADERS = {

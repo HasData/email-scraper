@@ -44,6 +44,7 @@ That covers the regex examples, the API ones add nothing.
 Required packages:
 
 * `axios`
+* `csv-writer`
 
 Install:
 
@@ -58,29 +59,34 @@ The HasData examples need an API key, free after sign-up.
 The two folders mirror each other, one script per method.
 
 ```
-email-scraping-examples/
+email-scraper/
 │
-├── python/
+├── Python/
 │   ├── regex_single_site.py
 │   ├── regex_urls_from_file.py
 │   ├── regex_urls_from_list.py
-│   ├── api_email_scraper.py
+│   ├── api_single_url_scraper.py
 │   ├── api_ai_email_scraper.py
 │   ├── api_urls_from_file.py
 │   ├── api_urls_from_list.py
 │   ├── google_serp_scraper.py
 │   ├── google_maps_scraper.py
 │
-├── nodejs/
+├── NodeJS/
 │   ├── regex_single_site.js
 │   ├── regex_urls_from_file.js
 │   ├── regex_urls_from_list.js
-│   ├── api_email_scraper.js
+│   ├── api_single_url_scraper.js
 │   ├── api_ai_email_scraper.js
 │   ├── api_urls_from_file.js
 │   ├── api_urls_from_list.js
 │   ├── google_serp_scraper.js
 │   ├── google_maps_scraper.js
+│
+├── study/
+│   ├── regex_study.py
+│   ├── mx_check.py
+│   └── results/
 │
 └── README.md
 ```
@@ -97,22 +103,22 @@ Extract emails using regular expressions from a given URL or multiple URLs (from
 
 | Parameter      | Description                  | Example                            |
 | -------------- | ---------------------------- | ---------------------------------- |
-| `target_url`   | URL to scrape emails from    | `'https://example.com'`            |
+| `url`          | URL to scrape emails from    | `'https://example.com'`            |
 | `file_path`    | File with URLs (for batch)   | `'urls.txt'`                       |
-| `output_file`  | File to save found emails    | `'emails.txt'`                     |
+| `output_file`  | File to save found emails    | `'found_emails.csv'`               |
 
 Batch mode reads the URL list one line at a time.
 
 ### API Email Scraping (HasData)
 
-Use HasData's web scraping API to extract emails, phone numbers, addresses, and company names from websites.
+Use HasData's web scraping API to extract the email addresses from a website (`extractEmails`).
 
 | Parameter      | Description                  | Example                                      |
 | -------------- | ---------------------------- | -------------------------------------------- |
 | `api_key`      | HasData API key              | `'your-api-key'`                             |
 | `target_url`   | Website URL to scrape        | `'https://example.com'`                      |
 
-The API call also returns phone numbers and company names in the same pass.
+Phone numbers, addresses and company names come from the AI extraction example below.
 
 ### AI Email Extraction (HasData)
 
@@ -168,7 +174,9 @@ Maps listings carry the contact details the websites hide.
 
 ## The Regex Study
 
-`study/` holds the measurement behind the regex example. The article's pattern ran over 100 live pages (homepages and contact pages of well-known sites), and of its 530 matches, 236 were not email addresses at all. The junk splits into build and config artifacts, asset filenames like `logo@2x.png`, and error-tracker ingest keys. Only 49 pages produced any match, 37 produced a valid-looking address. `study/results/pool.json` carries the matched strings and `mx_check.json` the deliverability pass (40 of 44 unique domains accept mail). The short lesson is in the scripts, filter file-extension matches and decode percent-escapes before validating.
+`study/` holds the measurement behind the regex example. The article's pattern ran over 100 live pages (homepages and contact pages of well-known sites), and of its 530 matches, 236 were not email addresses at all. The junk splits into build and config artifacts, asset filenames like `logo@2x.png`, and error-tracker ingest keys. Only 49 pages produced any match, 37 produced a valid-looking address. `study/results/pool.json` carries the matched strings and `mx_check.json` the deliverability pass (40 of 44 unique domains accept mail). The regex scripts here keep the article's pattern as is, so the short lesson applies to anything you build on them: filter file-extension matches and decode percent-escapes before validating.
+
+To rerun the study, `pip install requests dnspython`. `regex_study.py` reads its site list from a `sites.py` next to it (a `SITES` dict of category to domains), which is not part of this repo, and writes `regex_study.json` and `regex_summary.json` into `study/results/`. `mx_check.py` reads `regex_study.json` from the same folder.
 
 ## Disclaimer
 

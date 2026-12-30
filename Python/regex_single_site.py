@@ -2,6 +2,7 @@ import requests
 import re
 
 found_emails = set()
+emails = []
 url = "https://example.com"
 response = requests.get(url, timeout=10)
 if response.status_code == 200:
